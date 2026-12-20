@@ -1,0 +1,10 @@
+state.phase = select(input.reset > 0, 0, wrap(state.phase + bpm / (60 * sample_rate * param.rate)))
+state.clock = select(param.external > 0.5, input.clock > 0, state.phase < 0.2)
+state.edge = state.clock * (1 - state.previous)
+state.r = min(3.99, max(3.55, param.chaos + input.chaos_cv * 0.04))
+state.x = select(input.reset > 0, 0.371, select(state.edge > 0, min(0.999, max(0.001, state.r * state.x * (1 - state.x))), state.x))
+state.previous = state.clock
+out.pitch = (floor(state.x * param.span + 0.5) - floor(param.span / 2)) / 12
+out.flux = (state.x * 2 - 1) * 5
+out.gate_a = state.clock * (state.x < param.density) * (input.reset == 0)
+out.gate_b = state.clock * (1 - (state.x < param.density)) * (input.reset == 0)

@@ -1,0 +1,105 @@
+{
+    "schema": 1,
+    "id": "u6.chaos-weaver",
+    "version": "1.0.0",
+    "name": "CHAOS WEAVER",
+    "description": "Clocked logistic chaos generator with pitch CV, bipolar flux and two mutually exclusive rhythmic gate streams.",
+    "author": "Norti Fibimaci",
+    "license": "MIT",
+    "ports": [
+        {
+            "id": "clock",
+            "name": "CLOCK",
+            "signal": "gate",
+            "direction": "in"
+        },
+        {
+            "id": "reset",
+            "name": "RESET",
+            "signal": "gate",
+            "direction": "in"
+        },
+        {
+            "id": "chaos_cv",
+            "name": "CHAOS CV",
+            "signal": "cv",
+            "direction": "in"
+        },
+        {
+            "id": "pitch",
+            "name": "PITCH",
+            "signal": "cv",
+            "direction": "out"
+        },
+        {
+            "id": "flux",
+            "name": "FLUX",
+            "signal": "cv",
+            "direction": "out"
+        },
+        {
+            "id": "gate_a",
+            "name": "GATE A",
+            "signal": "gate",
+            "direction": "out"
+        },
+        {
+            "id": "gate_b",
+            "name": "GATE B",
+            "signal": "gate",
+            "direction": "out"
+        }
+    ],
+    "knobs": [
+        {
+            "id": "rate",
+            "name": "BEATS",
+            "min": 0.125,
+            "max": 4,
+            "default": 0.5,
+            "unit": "beats"
+        },
+        {
+            "id": "chaos",
+            "name": "CHAOS",
+            "min": 3.55,
+            "max": 3.99,
+            "default": 3.87,
+            "unit": ""
+        },
+        {
+            "id": "span",
+            "name": "RANGE",
+            "min": 1,
+            "max": 36,
+            "default": 24,
+            "unit": "st"
+        },
+        {
+            "id": "density",
+            "name": "SPLIT",
+            "min": 0.05,
+            "max": 0.95,
+            "default": 0.5,
+            "unit": ""
+        },
+        {
+            "id": "external",
+            "name": "EXT CLOCK",
+            "min": 0,
+            "max": 1,
+            "default": 0,
+            "unit": ""
+        }
+    ],
+    "state": {
+        "phase": 0,
+        "previous": 0,
+        "x": 0.371,
+        "edge": 0,
+        "clock": 0,
+        "r": 3.87
+    },
+    "git_url": "",
+    "demo_patch": "VE1BUmFjawABB3ZlcnNpb24AAQUBBgAAAGxpdFNvY2tldHMAAQECY2FzZUNvdW50AAEFAQEAAABjYXNlSUQwAAEFAQEAAABoaWRlQ2FibGVzAAEBA3ByZXNldE5hbWUAARMFY2hhb3Mgd2VhdmVyIHRlc3QAcHJlc2V0RWRpdGVkAAEBAwESTW9kdWxlAAEIaWQAAQUBAgAAAHR5cGUAAQUBEwAAAGNhc2UAAQUBAAAAAHRpdGxlAAECBQB2MAABCQQAAAAAAADwP3YxAAEJBAAAAAAAAF5AdjIAAQkEAAAAAAAACEB2MwABCQQAAABAOqHdPwBNb2R1bGUAAQdpZAABBQEDAAAAdHlwZQABBQEAAAAAY2FzZQABBQEAAAAAdGl0bGUAAQIFAHYwAAEJBAAAAAAAAAAAdjEAAQkEAAAAAAAAAAB2MgABCQQAAACgmZm5PwBNb2R1bGUAAQhpZAABBQEEAAAAdHlwZQABBQERAAAAY2FzZQABBQEAAAAAdGl0bGUAAQIFAHYwAAEJBAAAAAAAAAAAdjEAAQkEAAAAQG8x5D92MgABCQQAAACgmZnJP3YzAAEJBAAAAAAAAOg/AE1vZHVsZQABCGlkAAEFAQUAAAB0eXBlAAEFAREAAABjYXNlAAEFAQAAAAB0aXRsZQABAgUAdjAAAQkEAAAAAAAAAEB2MQABCQQAAABgZmbmP3YyAAEJBAAAAKCZmck/djMAAQkEAAAAAAAA8D8ATW9kdWxlAAEJaWQAAQUBCAAAAHR5cGUAAQUBAwAAAGNhc2UAAQUBAAAAAHRpdGxlAAECBQB2MAABCQQAAAAAAAAAQHYxAAEJBAAAAAAAAPA/djIAAQkEAAAAAAAA8D92MwABCQQAAAAAAADwP3Y0AAEJBAAAAAAAABxAAE1vZHVsZQABCmlkAAEFAQEAAAB0eXBlAAEFAVUAAABjYXNlAAEFAQAAAAB0aXRsZQABAgUAY29tbXVuaXR5AAJqCQV7InNjaGVtYSI6IDEsICJpZCI6ICJ1Ni5jaGFvcy13ZWF2ZXIiLCAidmVyc2lvbiI6ICIxLjAuMCIsICJuYW1lIjogIkNIQU9TIFdFQVZFUiIsICJkZXNjcmlwdGlvbiI6ICJDbG9ja2VkIGxvZ2lzdGljIGNoYW9zIGdlbmVyYXRvciB3aXRoIHBpdGNoIENWLCBiaXBvbGFyIGZsdXggYW5kIHR3byBtdXR1YWxseSBleGNsdXNpdmUgcmh5dGhtaWMgZ2F0ZSBzdHJlYW1zLiIsICJhdXRob3IiOiAiTm9ydGkgRmliaW1hY2kiLCAiZGV2ZWxvcGVyIjogIiIsICJsaWNlbnNlIjogIk1JVCIsICJwb3J0cyI6IFt7ImlkIjogImNsb2NrIiwgIm5hbWUiOiAiQ0xPQ0siLCAic2lnbmFsIjogImdhdGUiLCAiZGlyZWN0aW9uIjogImluIn0sIHsiaWQiOiAicmVzZXQiLCAibmFtZSI6ICJSRVNFVCIsICJzaWduYWwiOiAiZ2F0ZSIsICJkaXJlY3Rpb24iOiAiaW4ifSwgeyJpZCI6ICJjaGFvc19jdiIsICJuYW1lIjogIkNIQU9TIENWIiwgInNpZ25hbCI6ICJjdiIsICJkaXJlY3Rpb24iOiAiaW4ifSwgeyJpZCI6ICJwaXRjaCIsICJuYW1lIjogIlBJVENIIiwgInNpZ25hbCI6ICJjdiIsICJkaXJlY3Rpb24iOiAib3V0In0sIHsiaWQiOiAiZmx1eCIsICJuYW1lIjogIkZMVVgiLCAic2lnbmFsIjogImN2IiwgImRpcmVjdGlvbiI6ICJvdXQifSwgeyJpZCI6ICJnYXRlX2EiLCAibmFtZSI6ICJHQVRFIEEiLCAic2lnbmFsIjogImdhdGUiLCAiZGlyZWN0aW9uIjogIm91dCJ9LCB7ImlkIjogImdhdGVfYiIsICJuYW1lIjogIkdBVEUgQiIsICJzaWduYWwiOiAiZ2F0ZSIsICJkaXJlY3Rpb24iOiAib3V0In1dLCAia25vYnMiOiBbeyJpZCI6ICJyYXRlIiwgIm5hbWUiOiAiQkVBVFMiLCAibWluIjogMC4xMjUsICJtYXgiOiA0LCAiZGVmYXVsdCI6IDAuNSwgInVuaXQiOiAiYmVhdHMifSwgeyJpZCI6ICJjaGFvcyIsICJuYW1lIjogIkNIQU9TIiwgIm1pbiI6IDMuNTUsICJtYXgiOiAzLjk5LCAiZGVmYXVsdCI6IDMuODcsICJ1bml0IjogIiJ9LCB7ImlkIjogInNwYW4iLCAibmFtZSI6ICJSQU5HRSIsICJtaW4iOiAxLCAibWF4IjogMzYsICJkZWZhdWx0IjogMjQsICJ1bml0IjogInN0In0sIHsiaWQiOiAiZGVuc2l0eSIsICJuYW1lIjogIlNQTElUIiwgIm1pbiI6IDAuMDUsICJtYXgiOiAwLjk1LCAiZGVmYXVsdCI6IDAuNSwgInVuaXQiOiAiIn0sIHsiaWQiOiAiZXh0ZXJuYWwiLCAibmFtZSI6ICJFWFQgQ0xPQ0siLCAibWluIjogMCwgIm1heCI6IDEsICJkZWZhdWx0IjogMCwgInVuaXQiOiAiIn1dLCAiZGlnZXN0IjogImU0NDA4NzMxNDgwMDM3YmJkYjc5NWVjNWUxNGRhMzcxMGQ2MTkxMWRjMWJiY2ExY2E1ZTZiZWM3NmM5ZjdkYTciLCAiaGVscCI6ICJDSEFPUyBXRUFWRVI6IGEgZGV0ZXJtaW5pc3RpYyBsb2dpc3RpYy1tYXAgc2VxdWVuY2VyLiBUaGUgbWFwIHggPSByKngqKDEteCkgYWR2YW5jZXMgb25jZSBwZXIgY2xvY2sgcmlzaW5nIGVkZ2UuIENIQU9TIGFkanVzdHMgcjsgc21hbGwgY2hhbmdlcyBjcmVhdGUgcmFkaWNhbGx5IGRpZmZlcmVudCBwYXR0ZXJucy4gQ0hBT1MgQ1YgYWRkcyAwLjA0IHBlciB2b2x0IHRvIHIsIGNsYW1wZWQgdG8gMy41NS0zLjk5LiBCRUFUUyBzZXRzIHF1YXJ0ZXItbm90ZSBiZWF0cyBwZXIgaW50ZXJuYWwgY3ljbGUgYXQgaG9zdCBCUE0gKGZyZWUtcnVubmluZyBldmVuIHdoaWxlIHN0b3BwZWQpLiBFWFQgQ0xPQ0s6IHR1cm4gYWJvdmUgaGFsZndheSB0byB1c2UgQ0xPQ0sgaW5wdXQgaW5zdGVhZC4gUkVTRVQgaG9sZHMgbWFwIGF0IGl0cyBzdGFydGluZyBzZWVkIGFuZCByZXNldHMgaW50ZXJuYWwgcGhhc2UuIFJBTkdFIHNlbGVjdHMgdGhlIGFwcHJveGltYXRlIGNocm9tYXRpYyBwaXRjaCBzcGFuIGluIHNlbWl0b25lcywgY2VudHJlZCBuZWFyIEE0IHdpdGggMVYvb2N0YXZlIG91dHB1dC4gRkxVWCBpcyBiaXBvbGFyICsvLTVWIHNhbXBsZS1hbmQtaG9sZC4gU1BMSVQgZGlyZWN0cyBlYWNoIGNsb2NrIHB1bHNlIGV4Y2x1c2l2ZWx5IHRvIEdBVEUgQSBvciBHQVRFIEIgZGVwZW5kaW5nIG9uIHRoZSBjaGFvdGljIHN0YXRlOyBpdCBpcyBhIHRocmVzaG9sZCwgbm90IGEgY2FsaWJyYXRlZCBwcm9iYWJpbGl0eS4gUGF0Y2ggUElUQ0ggdG8gb3NjaWxsYXRvciBwaXRjaCwgR0FURSBBIGFuZCBCIHRvIHR3byBlbnZlbG9wZXMsIEZMVVggdG8gYSBmaWx0ZXIgb3IgYXR0ZW51YXRvci4gVHJ5IGZlZWRpbmcgRkxVWCBiYWNrIGludG8gQ0hBT1MgQ1YgdGhyb3VnaCBhbiBhdHRlbnVhdG9yLiBJbnRlcm5hbCBnYXRlcyBoYXZlIDIwJSBkdXR5OyBleHRlcm5hbCBnYXRlcyBmb2xsb3cgaW5jb21pbmcgcHVsc2Ugd2lkdGguIE5vIGF1ZGlvIG91dHB1dDsgdXNlIGEgVkNPIGFuZCBWQ0EuIERldmVsb3BtZW50IG5hbWVzcGFjZSB1NjsgcHVibGlzaGluZyBmb3JtIGFzc2lnbnMgeW91ciBhY2NvdW50IG5hbWVzcGFjZS4ifQB2MAABCQQAAACAKmjpP3YxAAEJBAAAACCF6w9AdjIAAQkEAAAAADXCN0B2MwABCQQAAABgJT7oP3Y0AAEJBAAAAAC0+uI/AE1vZHVsZQABCGlkAAEFAQYAAAB0eXBlAAEFAQIAAABjYXNlAAEFAQAAAAB0aXRsZQABAgUAdjAAAQkEAAAAQNJ5nUB2MQABCQQAAADgCMvlP3YyAAEJBAAAAAAAAAAAdjMAAQkEAAAAQMJyD0AATW9kdWxlAAEGaWQAAQUBBwAAAHR5cGUAAQUBBgAAAGNhc2UAAQUBAAAAAHRpdGxlAAECBQB2MAABCQQAAABAOm/pP3YxAAEJBAAAAAAAAAAAAENhYmxlAAEEZnJvbQABBQECAAAAb3V0AAEFAQEAAAB0bwABBQEBAAAAaW4AAQUBAAAAAABDYWJsZQABBGZyb20AAQUBAQAAAG91dAABBQEDAAAAdG8AAQUBAwAAAGluAAEFAQAAAAAAQ2FibGUAAQRmcm9tAAEFAQEAAABvdXQAAQUBBgAAAHRvAAEFAQUAAABpbgABBQEAAAAAAENhYmxlAAEEZnJvbQABBQEBAAAAb3V0AAEFAQQAAAB0bwABBQEGAAAAaW4AAQUBAQAAAABDYWJsZQABBGZyb20AAQUBBgAAAG91dAABBQECAAAAdG8AAQUBBwAAAGluAAEFAQAAAAAAQ2FibGUAAQRmcm9tAAEFAQYAAABvdXQAAQUBAgAAAHRvAAEFAQcAAABpbgABBQEBAAAAAENhYmxlAAEEZnJvbQABBQEEAAAAb3V0AAEFAQIAAAB0bwABBQEGAAAAaW4AAQUBAAAAAABDYWJsZQABBGZyb20AAQUBAgAAAG91dAABBQECAAAAdG8AAQUBCAAAAGluAAEFAQAAAAAAQ2FibGUAAQRmcm9tAAEFAQgAAABvdXQAAQUBAQAAAHRvAAEFAQEAAABpbgABBQECAAAAAENhYmxlAAEEZnJvbQABBQEBAAAAb3V0AAEFAQUAAAB0bwABBQEEAAAAaW4AAQUBAAAAAAA="
+}
